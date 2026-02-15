@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BEN & ELKHEDEL Techs Solutions</title>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0A0E27;
+            --accent: #00D9FF;
+            --secondary: #FF006E;
+            --text: #E8E9F3;
+            --text-dim: #9BA3C7;
+            --surface: #151932;
+            --surface-light: #1E2442;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'IBM Plex Sans', sans-serif;
+            background: var(--primary);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        /* Animated background */
+        .bg-pattern {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(0, 217, 255, 0.08) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(255, 0, 110, 0.08) 0%, transparent 50%);
+            animation: bgShift 20s ease-in-out infinite;
+        }
+        
+        @keyframes bgShift {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.6; }
+        }
+        
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(10, 14, 39, 0.95);
+            backdrop-filter: blur(20px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(0, 217, 255, 0.1);
+        }
+        
+        nav .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1.5rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-family: 'Archivo Black', sans-serif;
+            font-size: 1.4rem;
+            letter-spacing: -0.5px;
+            background: linear-gradient(135deg, var(--accent), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2.5rem;
+        }
+        
+        nav a {
+            color: var(--text);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            position: relative;
+            transition: color 0.3s;
+        }
+        
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: width 0.3s;
+        }
+        
+        nav a:hover {
+            color: var(--accent);
+        }
+        
+        nav a:hover::after {
+            width: 100%;
+        }
+        
+        nav a.active {
+            color: var(--accent);
+        }
+        
+        nav a.active::after {
+            width: 100%;
+        }
+        
+        /* Page sections */
+        .page {
+            display: none;
+            padding-top: 100px;
+            min-height: 100vh;
+        }
+        
+        .page.active {
+            display: block;
+            animation: fadeIn 0.6s ease-out;
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        
+        /* Home Page */
+        .hero {
+            padding: 6rem 0 4rem;
+            text-align: center;
+        }
+        
+        .hero h1 {
+            font-family: 'Archivo Black', sans-serif;
+            font-size: clamp(2.5rem, 8vw, 5rem);
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            letter-spacing: -2px;
+            animation: slideUp 0.8s ease-out;
+        }
+        
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .hero .gradient-text {
+            background: linear-gradient(135deg, var(--accent), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--text-dim);
+            max-width: 700px;
+            margin: 0 auto 3rem;
+            animation: slideUp 0.8s ease-out 0.2s both;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            background: var(--accent);
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+            border-radius: 50px;
+            transition: all 0.3s;
+            animation: slideUp 0.8s ease-out 0.4s both;
+            box-shadow: 0 10px 30px rgba(0, 217, 255, 0.3);
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(0, 217, 255, 0.4);
+        }
+        
+        /* Feature Cards */
+        .features {
+            padding: 4rem 0;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 4rem;
+        }
+        
+        .feature-card {
+            background: var(--surface);
+            padding: 2.5rem;
+            border-radius: 20px;
+            border: 1px solid rgba(0, 217, 255, 0.1);
+            transition: all 0.4s;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(0, 217, 255, 0.05), rgba(255, 0, 110, 0.05));
+            opacity: 0;
+            transition: opacity 0.4s;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent);
+            box-shadow: 0 20px 50px rgba(0, 217, 255, 0.2);
+        }
+        
+        .feature-card:hover::before {
+            opacity: 1;
+        }
+        
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            display: inline-block;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            font-weight: 600;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .feature-card p {
+            color: var(--text-dim);
+            position: relative;
+            z-index: 1;
+        }
+        
+        /* App Showcase */
+        .app-showcase {
+            padding: 6rem 0;
+        }
+        
+        .app-showcase h2 {
+            font-family: 'Archivo Black', sans-serif;
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            margin-bottom: 1.5rem;
+            letter-spacing: -1px;
+            text-align: center;
+        }
+        
+        .app-card {
+            background: var(--surface);
+            padding: 3rem;
+            border-radius: 30px;
+            margin-top: 3rem;
+            border: 2px solid var(--accent);
+            box-shadow: 0 20px 60px rgba(0, 217, 255, 0.15);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .app-card::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(0, 217, 255, 0.1) 0%, transparent 70%);
+            animation: pulse 4s ease-in-out infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.1); opacity: 0.8; }
+        }
+        
+        .app-card h3 {
+            font-size: 2.5rem;
+            font-family: 'Archivo Black', sans-serif;
+            color: var(--accent);
+            margin-bottom: 1.5rem;
+            position: relative;
+            z-index: 1;
+            text-align: center;
+        }
+        
+        .app-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .app-text {
+            text-align: left;
+        }
+        
+        .app-text p {
+            font-size: 1.1rem;
+            color: var(--text-dim);
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+        
+        .app-features {
+            list-style: none;
+            margin-top: 2rem;
+        }
+        
+        .app-features li {
+            color: var(--text);
+            padding: 0.8rem 0;
+            padding-left: 2rem;
+            position: relative;
+        }
+        
+        .app-features li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+        
+        .app-images {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+        
+        .app-image-placeholder {
+            background: var(--surface-light);
+            border: 2px dashed rgba(0, 217, 255, 0.3);
+            border-radius: 20px;
+            aspect-ratio: 9/16;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-dim);
+            font-size: 0.9rem;
+            text-align: center;
+            padding: 1rem;
+            transition: all 0.3s;
+        }
+        
+        .app-image-placeholder:hover {
+            border-color: var(--accent);
+            background: rgba(0, 217, 255, 0.05);
+        }
+        
+        .app-image-placeholder img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 18px;
+        }
+        
+        /* About Page */
+        .about-content {
+            padding: 4rem 0;
+        }
+        
+        .about-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+        
+        .about-header h1 {
+            font-family: 'Archivo Black', sans-serif;
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            margin-bottom: 1.5rem;
+            letter-spacing: -1.5px;
+        }
+        
+        .about-header p {
+            font-size: 1.2rem;
+            color: var(--text-dim);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .about-sections {
+            display: grid;
+            gap: 3rem;
+        }
+        
+        .about-section {
+            background: var(--surface);
+            padding: 3rem;
+            border-radius: 20px;
+            border-left: 4px solid var(--accent);
+        }
+        
+        .about-section h2 {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            color: var(--accent);
+        }
+        
+        .about-section p {
+            color: var(--text-dim);
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+        
+        .team-section {
+            margin-top: 4rem;
+        }
+        
+        .team-section h2 {
+            font-size: 2.5rem;
+            font-family: 'Archivo Black', sans-serif;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+        
+        .team-intro {
+            text-align: center;
+            color: var(--text-dim);
+            margin-bottom: 3rem;
+            font-size: 1.1rem;
+        }
+        
+        .founders-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+            margin-top: 2rem;
+        }
+        
+        .founder-card {
+            background: var(--surface);
+            padding: 0;
+            border-radius: 20px;
+            border: 1px solid rgba(0, 217, 255, 0.1);
+            transition: all 0.4s;
+            overflow: hidden;
+        }
+        
+        .founder-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent);
+            box-shadow: 0 20px 50px rgba(0, 217, 255, 0.2);
+        }
+        
+        .founder-image {
+            width: 100%;
+            height: 300px;
+            background: var(--surface-light);
+            border-bottom: 2px solid rgba(0, 217, 255, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-dim);
+            font-size: 0.9rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .founder-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .founder-info {
+            padding: 2rem;
+        }
+        
+        .founder-info h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--accent);
+        }
+        
+        .founder-role {
+            color: var(--secondary);
+            font-weight: 600;
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .founder-info p {
+            color: var(--text-dim);
+            line-height: 1.7;
+        }
+        
+        .company-info {
+            background: var(--surface);
+            padding: 2rem;
+            border-radius: 20px;
+            border-left: 4px solid var(--secondary);
+            margin-top: 3rem;
+            text-align: center;
+        }
+        
+        .company-info p {
+            color: var(--text-dim);
+            font-size: 1.1rem;
+            margin: 0.5rem 0;
+        }
+        
+        .company-info strong {
+            color: var(--accent);
+        }
+        
+        /* Contact Page */
+        .contact-content {
+            padding: 4rem 0;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .contact-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+        
+        .contact-header h1 {
+            font-family: 'Archivo Black', sans-serif;
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            margin-bottom: 1.5rem;
+            letter-spacing: -1.5px;
+        }
+        
+        .contact-header p {
+            font-size: 1.2rem;
+            color: var(--text-dim);
+        }
+        
+        .contact-form {
+            background: var(--surface);
+            padding: 3rem;
+            border-radius: 20px;
+            border: 1px solid rgba(0, 217, 255, 0.1);
+        }
+        
+        .form-group {
+            margin-bottom: 2rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--text);
+            font-weight: 500;
+        }
+        
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 1rem;
+            background: var(--surface-light);
+            border: 1px solid rgba(0, 217, 255, 0.2);
+            border-radius: 10px;
+            color: var(--text);
+            font-family: 'IBM Plex Sans', sans-serif;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+        
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(0, 217, 255, 0.1);
+        }
+        
+        .form-group textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+        
+        .submit-btn {
+            width: 100%;
+            padding: 1.2rem;
+            background: var(--accent);
+            color: var(--primary);
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'IBM Plex Sans', sans-serif;
+        }
+        
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(0, 217, 255, 0.3);
+        }
+        
+        .contact-info {
+            margin-top: 3rem;
+            text-align: center;
+            padding: 2rem;
+            background: var(--surface);
+            border-radius: 20px;
+        }
+        
+        .contact-info h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--accent);
+        }
+        
+        .contact-info p {
+            color: var(--text-dim);
+            margin-bottom: 0.5rem;
+        }
+        
+        .contact-info a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+        
+        .contact-info a:hover {
+            text-decoration: underline;
+        }
+        
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 3rem 0;
+            margin-top: 6rem;
+            border-top: 1px solid rgba(0, 217, 255, 0.1);
+        }
+        
+        footer p {
+            color: var(--text-dim);
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            nav .container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            nav ul {
+                gap: 1.5rem;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .features {
+                grid-template-columns: 1fr;
+            }
+            
+            .app-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .app-images {
+                grid-template-columns: 1fr;
+            }
+            
+            .founders-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-pattern"></div>
+    
+    <nav>
+        <div class="container">
+            <div class="logo">BEN & ELKHEDEL</div>
+            <ul>
+                <li><a href="#home" class="nav-link active" onclick="showPage('home')">Home</a></li>
+                <li><a href="#about" class="nav-link" onclick="showPage('about')">About</a></li>
+                <li><a href="#contact" class="nav-link" onclick="showPage('contact')">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+    
+    <!-- Home Page -->
+    <div id="home" class="page active">
+        <div class="container">
+            <section class="hero">
+                <h1>Building the <span class="gradient-text">Future</span> of Technology</h1>
+                <p>At BEN & ELKHEDEL Techs Solutions, we transform innovative ideas into powerful digital solutions that drive real-world impact.</p>
+                <a href="#contact" class="cta-button" onclick="showPage('contact')">Get in Touch</a>
+            </section>
+            
+            <section class="features">
+                <div class="feature-card">
+                    <div class="feature-icon">💡</div>
+                    <h3>Innovation First</h3>
+                    <p>We push boundaries with cutting-edge technology and creative problem-solving to deliver solutions that stand out.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🚀</div>
+                    <h3>Quality Driven</h3>
+                    <p>Every line of code, every design element is crafted with meticulous attention to detail and performance.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🎯</div>
+                    <h3>Client Focused</h3>
+                    <p>Your success is our mission. We build solutions that align perfectly with your goals and exceed expectations.</p>
+                </div>
+            </section>
+            
+            <section class="app-showcase">
+                <h2>Our Flagship Product</h2>
+                <div class="app-card">
+                    <h3>iServe</h3>
+                    <div class="app-content">
+                        <div class="app-text">
+                            <p>A modern, all-in-one mobile app that connects customers in Bahrain with trusted service providers — whether at home, your office, or any location you choose.</p>
+                            <p>From general cleaning, salon & spa treatments, and handyman tasks, to healthcare and pet care, iServe makes it simple to find, book, and manage services anywhere, anytime.</p>
+                            <ul class="app-features">
+                                <li>Sleek, intuitive interface</li>
+                                <li>Real-time booking system</li>
+                                <li>Separate dashboards for customers and providers</li>
+                                <li>Wide range of services available</li>
+                                <li>Book services at any location</li>
+                            </ul>
+                        </div>
+                        <div class="app-images">
+                            <div class="app-image-placeholder">
+                                <!-- Replace with actual app screenshot -->
+                                <span>App Screenshot 1<br>Place your iServe<br>screenshot here</span>
+                            </div>
+                            <div class="app-image-placeholder">
+                                <!-- Replace with actual app screenshot -->
+                                <span>App Screenshot 2<br>Place your iServe<br>screenshot here</span>
+                            </div>
+                            <div class="app-image-placeholder">
+                                <!-- Replace with actual app screenshot -->
+                                <span>App Screenshot 3<br>Place your iServe<br>screenshot here</span>
+                            </div>
+                            <div class="app-image-placeholder">
+                                <!-- Replace with actual app screenshot -->
+                                <span>App Screenshot 4<br>Place your iServe<br>screenshot here</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+    
+    <!-- About Page -->
+    <div id="about" class="page">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-header">
+                    <h1>About <span class="gradient-text">Us</span></h1>
+                    <p>We are a forward-thinking technology company dedicated to creating innovative solutions that make a difference.</p>
+                </div>
+                
+                <div class="about-sections">
+                    <div class="about-section">
+                        <h2>Our Mission</h2>
+                        <p>At BEN & ELKHEDEL Techs Solutions, our mission is to empower businesses and individuals through innovative technology solutions. We believe in creating products that not only solve problems but also enhance the way people interact with technology. Our commitment is to deliver excellence in every project, ensuring that our clients achieve their goals and reach new heights of success.</p>
+                    </div>
+                    
+                    <div class="about-section">
+                        <h2>Our Vision</h2>
+                        <p>We envision a world where technology seamlessly integrates into daily life, making processes more efficient, communication more effective, and experiences more delightful. Through continuous innovation and dedication to quality, we strive to be at the forefront of technological advancement, creating solutions that set industry standards and inspire others.</p>
+                    </div>
+                    
+                    <div class="about-section">
+                        <h2>What We Do</h2>
+                        <p>We specialize in developing cutting-edge mobile and web applications that address real-world challenges. Our expertise spans across iOS and Android app development, web solutions, and digital transformation services. With iServe as our flagship product, we've demonstrated our ability to create applications that users love and businesses trust. We combine technical excellence with creative design to deliver products that are both beautiful and functional.</p>
+                    </div>
+                </div>
+                
+                <div class="team-section">
+                    <h2>Our <span class="gradient-text">Founders</span></h2>
+                    <p class="team-intro">Meet the visionary team behind BEN & ELKHEDEL Techs Solutions</p>
+                    
+                    <div class="founders-grid">
+                        <div class="founder-card">
+                            <div class="founder-image">
+                                <!-- Replace with Monaim's photo -->
+                                <span>Monaim Bendjana<br>Photo Placeholder<br>(300x300px recommended)</span>
+                            </div>
+                            <div class="founder-info">
+                                <h3>Monaim Bendjana</h3>
+                                <p class="founder-role">Co-Founder & Tech Lead</p>
+                                <p>Software engineering student and tech-driven genius. Monaim brings technical excellence and innovative solutions to every project, leading the development team with vision and expertise.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="founder-card">
+                            <div class="founder-image">
+                                <!-- Replace with Mohammed's photo -->
+                                <span>Mohammed Elkhedel<br>Photo Placeholder<br>(300x300px recommended)</span>
+                            </div>
+                            <div class="founder-info">
+                                <h3>Mohammed Elkhedel</h3>
+                                <p class="founder-role">Co-Founder & Business Lead</p>
+                                <p>Business analyst graduate and business growth genius. Mohammed drives strategic planning and business development, ensuring our solutions align with market needs and client success.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="founder-card">
+                            <div class="founder-image">
+                                <!-- Replace with Kareem's photo -->
+                                <span>Kareem Zaki<br>Photo Placeholder<br>(300x300px recommended)</span>
+                            </div>
+                            <div class="founder-info">
+                                <h3>Kareem Zaki</h3>
+                                <p class="founder-role">Marketing Director</p>
+                                <p>Marketing strategist and brand architect. Kareem leads our marketing initiatives, building our brand presence and connecting our innovative solutions with the right audiences.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="company-info">
+                        <p><strong>Official Start Date:</strong> April 20th, 2025</p>
+                        <p>Founded in Bahrain with a vision to revolutionize the service industry</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Contact Page -->
+    <div id="contact" class="page">
+        <div class="container">
+            <div class="contact-content">
+                <div class="contact-header">
+                    <h1>Get in <span class="gradient-text">Touch</span></h1>
+                    <p>Let's discuss how we can help bring your ideas to life</p>
+                </div>
+                
+                <form class="contact-form" onsubmit="handleSubmit(event)">
+                    <div class="form-group">
+                        <label for="name">Name</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="subject">Subject</label>
+                        <input type="text" id="subject" name="subject" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea id="message" name="message" required></textarea>
+                    </div>
+                    
+                    <button type="submit" class="submit-btn">Send Message</button>
+                </form>
+                
+                <div class="contact-info">
+                    <h3>Contact Information</h3>
+                    <p><strong>Company:</strong> BEN & ELKHEDEL Techs Solutions</p>
+                    <p><strong>Email:</strong> <a href="mailto:info@benelkhedel.tech">info@benelkhedel.tech</a></p>
+                    <p><strong>Product:</strong> iServe Mobile Application</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 BEN & ELKHEDEL Techs Solutions. All rights reserved.</p>
+        </div>
+    </footer>
+    
+    <script>
+        // Page navigation
+        function showPage(pageId) {
+            // Hide all pages
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            // Show selected page
+            document.getElementById(pageId).classList.add('active');
+            
+            // Update active nav link
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        
+        // Handle form submission
+        function handleSubmit(event) {
+            event.preventDefault();
+            alert('Thank you for your message! We will get back to you soon.');
+            event.target.reset();
+        }
+        
+        // Smooth scroll for internal links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+            });
+        });
+    </script>
+</body>
+</html>
